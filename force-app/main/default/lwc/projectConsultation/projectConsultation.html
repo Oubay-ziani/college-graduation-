@@ -1,0 +1,27 @@
+<template>
+    <lightning-card title="Projets de fin d'études disponibles" icon-name="standard:product">
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+
+            <template if:true={hasProjects}>
+                <template for:each={projects} for:item="project">
+                    <div key={project.Id} class="slds-box slds-m-bottom_small">
+                        <h3 class="slds-text-heading_small">{project.Name}</h3>
+                        <p class="slds-m-top_xx-small">{project.Description__c}</p>
+                        <p class="slds-text-body_small slds-m-top_xx-small">
+                            Taille du groupe : {project.Min_Group_Size__c} à {project.Max_Group_Size__c}
+                        </p>
+                    </div>
+                </template>
+            </template>
+
+            <template if:true={showEmpty}>
+                <p>Aucun projet publié pour le moment.</p>
+            </template>
+
+            <template if:true={error}>
+                <p class="slds-text-color_error">Impossible de charger les projets.</p>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>
